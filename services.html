@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Услуги — у меня лапки</title>
+  <link rel="stylesheet" href="css/services.css">
+</head>
+<body>
+  <header class="header">
+    <div class="wrap header-in">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"><img src="img/logo.svg" alt=""></span> у меня лапки
+      </a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="services.html">Услуги</a>
+        <a href="team.html">Команда</a>
+        <a href="works.html">Наши работы</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <button class="btn-main open-popup">Запись</button>
+    </div>
+  </header>
+
+  <main class="wrap page">
+    <div class="services-head">
+      <div class="services-title">
+        <span class="tag">Прайс-лист</span>
+        <h1>Услуги и комплексы</h1>
+        <p>Выберите категорию и подходящий комплекс. Итоговую стоимость мастер подтвердит после знакомства с питомцем.</p>
+      </div>
+      <div class="scissors"><img src="img/scissors.svg" alt=""></div>
+    </div>
+
+    <div class="services-box">
+      <div class="tabs">
+        <button class="tab active" data-tab="dogs">Для собак</button>
+        <button class="tab" data-tab="cats">Для кошек</button>
+        <button class="tab" data-tab="spa">SPA и доп. услуги</button>
+      </div>
+
+      <div class="list" id="list"></div>
+
+      <div class="note">
+        <img src="img/info.svg" alt="">
+        <p>Для сложных колтунов и нестандартного поведения может потребоваться дополнительное время. Мы всегда согласуем это заранее.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <a href="index.html" class="footer-logo"><span><img src="img/logo-dark.svg" alt=""></span> у меня лапки</a>
+          <p>© 2026 у меня лапки</p>
+        </div>
+        <div>
+          <p class="footer-phone">+7 (495) 128-48-48</p>
+          <p>Ежедневно, 09:00–21:00</p>
+        </div>
+        <div class="footer-links">
+          <a href="#">ВК</a>
+          <a href="#">Одноклассники</a>
+          <a href="#">МАКС</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <a href="#">Политика конфиденциальности</a>
+        <span>Профессиональный груминг-центр · Москва</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/interactions.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/services.js"></script>
+</body>
+</html>
