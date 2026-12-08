@@ -10,6 +10,9 @@ body {
   line-height: 1.5;
   color: #33322F;
   background: #fff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 a {
