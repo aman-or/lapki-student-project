@@ -183,6 +183,97 @@ document.getElementById('bookComment').addEventListener('input', function () {
   document.getElementById('count').textContent = this.value.length + ' / 300';
 });
 
+
+var bookName = document.getElementById('bookName');
+var bookPhone = document.getElementById('bookPhone');
+var bookError = document.getElementById('bookError');
+
+function validateName() {
+  var name = bookName.value.trim();
+  var namePattern = /^[А-ЯЁа-яё]+(?:[ -][А-ЯЁа-яё]+)*$/;
+
+  if (name === '') {
+    setFieldError(bookName);
+    return 'Введите имя.';
+  }
+
+  if (!namePattern.test(name)) {
+    setFieldError(bookName);
+    return 'Имя должно содержать только русские буквы.';
+  }
+
+  clearFieldError(bookName);
+  return '';
+}
+
+function validatePhone() {
+  var phonePattern = /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/;
+
+  if (bookPhone.value === '') {
+    setFieldError(bookPhone);
+    return 'Введите номер телефона.';
+  }
+
+  if (!phonePattern.test(bookPhone.value)) {
+    setFieldError(bookPhone);
+    return 'Введите номер телефона полностью.';
+  }
+
+  clearFieldError(bookPhone);
+  return '';
+}
+
+function setFieldError(field) {
+  field.classList.add('input-error');
+  field.setAttribute('aria-invalid', 'true');
+}
+
+function clearFieldError(field) {
+  field.classList.remove('input-error');
+  field.removeAttribute('aria-invalid');
+}
+
+bookPhone.addEventListener('input', function () {
+  var digits = this.value.replace(/\D/g, '');
+
+  if (digits.charAt(0) === '7' || digits.charAt(0) === '8') {
+    digits = digits.slice(1);
+  }
+
+  digits = digits.slice(0, 10);
+
+  var formatted = '';
+
+  if (digits.length > 0) {
+    formatted = '+7 (' + digits.slice(0, 3);
+
+    if (digits.length >= 3) {
+      formatted += ')';
+    }
+    if (digits.length > 3) {
+      formatted += ' ' + digits.slice(3, 6);
+    }
+    if (digits.length > 6) {
+      formatted += '-' + digits.slice(6, 8);
+    }
+    if (digits.length > 8) {
+      formatted += '-' + digits.slice(8, 10);
+    }
+  }
+
+  this.value = formatted;
+
+  if (this.dataset.touched === 'true') {
+    bookError.textContent = validatePhone();
+  }
+});
+
+bookName.addEventListener('input', function () {
+  if (this.dataset.touched === 'true') {
+    bookError.textContent = validateName();
+  }
+});
+
 document.getElementById('closeBook').onclick = function () {
   document.getElementById('bookOverlay').classList.remove('open');
 };
@@ -190,32 +281,59 @@ document.getElementById('closeSuccess').onclick = function () {
   document.getElementById('successOverlay').classList.remove('open');
 };
 
-document.getElementById('confirmBtn').onclick = function () {
-  var name = document.getElementById('bookName').value;
-  var phone = document.getElementById('bookPhone').value;
-  var error = document.getElementById('bookError');
 
-  if (name === '' || phone === '') {
-    error.textContent = 'Заполните имя и телефон';
+document.getElementById('confirmBtn').onclick = function () {
+  var nameError = validateName();
+  var phoneError = validatePhone();
+  var agree = document.getElementById('bookAgree').checked;
+
+  // Отмечаем поля как проверенные
+  bookName.dataset.touched = 'true';
+  bookPhone.dataset.touched = 'true';
+
+  // Собираем сообщения об ошибках
+  var errors = [];
+
+  if (nameError) {
+    errors.push(nameError);
+  }
+
+  if (phoneError) {
+    errors.push(phoneError);
+  }
+
+  if (!agree) {
+    errors.push('Необходимо согласие на обработку данных.');
+  }
+
+  bookError.textContent = errors.join(' ');
+
+  // Если есть ошибки — не открываем окно успеха
+  if (errors.length > 0) {
     return;
   }
-  if (!document.getElementById('bookAgree').checked) {
-    error.textContent = 'Нужно согласие на обработку данных';
-    return;
-  }
+
+  var name = bookName.value.trim();
+  var phone = bookPhone.value;
 
   var dateText =
     selectedDate.getDate() + ' ' +
     monthNamesGen[selectedDate.getMonth()] + ' ' +
     selectedDate.getFullYear() + ', ' +
     weekdays[selectedDate.getDay()];
-  var number = 'UL-' + Math.floor(100000 + Math.random() * 900000) + '-' + Math.floor(100 + Math.random() * 900);
+
+  var number = 'UL-' +
+    Math.floor(100000 + Math.random() * 900000) + '-' +
+    Math.floor(100 + Math.random() * 900);
 
   document.getElementById('bookingNumber').textContent = number;
+
   document.getElementById('successInfo').innerHTML =
-    '<div><b>Питомец и услуга</b>' + document.getElementById('bookService').value + '</div>' +
+    '<div><b>Питомец и услуга</b>' +
+    document.getElementById('bookService').value + '</div>' +
     '<div><b>Время</b>' + selectedTime + '</div>' +
-    '<div><b>Мастер</b>' + document.getElementById('bookMaster').value + '</div>' +
+    '<div><b>Мастер</b>' +
+    document.getElementById('bookMaster').value + '</div>' +
     '<div><b>Адрес</b>Москва, ул. Кошкина, 21</div>' +
     '<div><b>Дата</b>' + dateText + '</div>';
 
