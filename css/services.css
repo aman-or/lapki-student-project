@@ -618,3 +618,14 @@ h1, h2 {
   margin-top: 8px;
 }
 
+
+.popup-modal input[type="text"].input-error {
+  border: 1px solid #d9534f;
+  background: #fff5f4;
+  box-shadow: 0 0 0 2px rgba(217, 83, 79, 0.12);
+}
+
+.popup-modal input[type="text"].input-error:focus {
+  outline: none;
+  border-color: #d9534f;
+}
