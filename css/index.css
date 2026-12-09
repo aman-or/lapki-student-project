@@ -405,7 +405,7 @@ h1, h2 {
   display: flex;
 }
 
-.popup-popup-modal {
+.popup-modal {
   position: relative;
   width: 640px;
   max-width: 95%;
